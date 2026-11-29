@@ -1,0 +1,20 @@
+date,event,type,source,verified
+2025-01-20,Presidential memorandum imposes government-wide federal civilian hiring freeze (90 FR 8247),hiring_freeze,https://www.federalregister.gov/documents/full_text/html/2025/01/28/2025-01905.html,yes
+2025-01-20,OPM directs agencies to identify probationary employees by Jan 24,probationary,https://www.everycrsreport.com/files/2025-05-07_LSB11307_79c65448658ba78925b55fd0f1007a6d3f0e56c5.html,yes
+2025-01-28,"OPM ""Fork in the Road"" email offers deferred resignation (pay and benefits through Sept 30, 2025)",deferred_resignation,https://en.wikisource.org/wiki/Fork_in_the_Road,yes
+2025-02-11,Executive Order 14210 directs agencies to prepare large-scale reductions in force (90 FR 9669),rif,https://www.govinfo.gov/content/pkg/FR-2025-02-14/html/2025-02762.htm,yes
+2025-02-12,D. Mass. lifts pause; deferred resignation offer closes 7:20pm ET,deferred_resignation,https://www.npr.org/2025/02/12/nx-s1-5293079/trump-musk-federal-employees-fork-resign-buyout,yes
+2025-02-13,Mass probationary terminations begin following OPM deadline,probationary,https://www.everycrsreport.com/files/2025-05-07_LSB11307_79c65448658ba78925b55fd0f1007a6d3f0e56c5.html,yes
+2025-03-13,District courts (N.D. Cal.; D. Md.) order reinstatement of probationary employees,court,https://www.everycrsreport.com/files/2025-05-07_LSB11307_79c65448658ba78925b55fd0f1007a6d3f0e56c5.html,yes
+2025-03-27,HHS announces restructuring cutting ~10k full-time positions,rif,https://conference-board.org/research/CED-Newsletters-Alerts/hhs-secretary-cuts-10000-employees,yes
+2025-04-01,HHS reduction-in-force notices issued (FDA; CDC; NIH and others),rif,https://news.bloomberglaw.com/corporate-governance/widespread-cuts-at-federal-health-department-hit-cdc-nih-fda,yes
+2025-04-08,Supreme Court stays N.D. Cal. reinstatement order (OPM v. AFGE),court,https://www.npr.org/2025/04/08/nx-s1-5351799/scotus-probationary-workers,yes
+2025-04-17,Hiring freeze extended through July 15 2025,hiring_freeze,https://www.whitehouse.gov/fact-sheets/2025/04/fact-sheet-president-donald-j-trump-extends-the-hiring-freeze,yes
+2025-05-09,N.D. Cal. TRO halts RIFs at 21 agencies (AFGE v. Trump; No. 25-cv-3698),court,https://www.scotusblog.com/2025/09/the-status-of-trumps-rifs/,yes
+2025-07-08,Supreme Court stays N.D. Cal. preliminary injunction on RIF plans (Trump v. AFGE),court,https://www.npr.org/2025/07/08/nx-s1-5429615/supreme-court-federal-rifs,yes
+2025-07-14,Supreme Court allows Education Department RIF (McMahon v. New York),court,https://www.scotusblog.com/cases/case-files/mcmahon-v-state-of-new-york/,yes
+2025-09-30,Deferred resignation paid-leave period ends; main DRP separation date (end of FY2025),deferred_resignation,https://www.gao.gov/products/GAO-26-108583,yes
+2025-10-01,Lapse in appropriations; federal government shutdown begins,shutdown,https://www.bls.gov/news.release/archives/laus_01072026.pdf,yes
+2025-10-10,"~4,200 RIF notices issued at 7+ agencies during shutdown",rif,https://www.pbs.org/newshour/politics/rifs-have-begun-vought-announces-start-of-mass-firings-during-government-shutdown,yes
+2025-11-12,Shutdown ends (P.L. 119-37); RIFs taken Oct 1 - Nov 12 voided and RIF notices barred until Jan 31 2026,shutdown,https://www.opm.gov/chcoc/published-memos/reduction-in-force-actions-affected-by-continuing-appropriations-act-2026,yes
+2025-12-31,Final deferred resignation separations; OPM reports ~317k separations in 2025,deferred_resignation,https://www.opm.gov/news/secrets-of-opm/last-year-s-workforce-reductions-were-real/,yes

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Cuts — County Explorer</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --shade: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --shade: #242424;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --shade: #242424;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 28px clamp(16px, 4vw, 48px) 48px; }
+header { max-width: 1180px; margin: 0 auto 20px; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lede { color: var(--text-secondary); margin: 0; max-width: 760px; line-height: 1.5; font-size: 14.5px; }
+main { max-width: 1180px; margin: 0 auto; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 18px 0 18px; }
+.controls input { font: inherit; font-size: 15px; padding: 9px 12px; width: min(420px, 100%); border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+.controls .hint { color: var(--text-secondary); font-size: 13px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.quick button { font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.quick button:hover { border-color: var(--axis); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.title-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.title-row h2 { margin: 0; font-size: 21px; }
+.title-row .sub { color: var(--text-secondary); font-size: 13.5px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.tile .k { color: var(--text-secondary); font-size: 12.5px; margin-bottom: 4px; }
+.tile .v { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+.tile .d { color: var(--text-secondary); font-size: 12px; margin-top: 3px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+.chart h3 { margin: 0 0 2px; font-size: 14.5px; }
+.chart .cs { color: var(--text-secondary); font-size: 12px; margin-bottom: 6px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 10px 0 2px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+svg text { font-family: inherit; }
+.tt { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 5;
+  font-variant-numeric: tabular-nums; }
+.tt b { display: block; margin-bottom: 4px; }
+.tt .row { display: flex; gap: 10px; justify-content: space-between; }
+.tt .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr.static { cursor: default; }
+tbody tr:hover { background: var(--shade); }
+.section { margin-top: 16px; }
+.note { color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin-top: 14px; }
+.theme-toggle { float: right; font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <button class="theme-toggle" id="theme" type="button">Toggle theme</button>
+  <h1>After the Cuts: county explorer</h1>
+  <p class="lede">Pick a county to see how dependent it was on federal civilian jobs in 2024 and how its labour
+    market has moved since the 2025 federal workforce reductions, compared with its state and with counties of
+    similar federal dependence.</p>
+</header>
+<main>
+  <div class="controls">
+    <input id="search" list="county-list" placeholder="Search a county, e.g. Prince George's County, MD" autocomplete="off">
+    <datalist id="county-list"></datalist>
+    <div class="quick" id="quick"></div>
+  </div>
+
+  <section class="card" id="profile">
+    <div class="title-row"><h2 id="cname">Loading…</h2><span class="sub" id="csub"></span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="legend" id="legend"></div>
+    <div class="charts" id="charts"></div>
+    <p class="note">All series are seasonally adjusted per county (month effects estimated with a linear trend on
+      2023–24) and shown relative to the county's late-2024 level. Federal jobs exclude the Postal Service.
+      Shaded band: Oct–Nov 2025 government shutdown. Benchmarks are unweighted county averages.
+      Sources: BLS QCEW and LAUS, Zillow ZHVI, OPM.</p>
+  </section>
+
+  <section class="card section" id="agencies">
+    <div class="title-row"><h2 id="ag-title">Federal agencies in this state</h2><span class="sub" id="ag-sub"></span></div>
+    <table id="ag"><thead><tr><th>Agency</th><th class="num">Staff, baseline</th><th class="num">Staff, latest</th>
+      <th class="num">Change</th><th class="num">% change</th></tr></thead><tbody></tbody></table>
+    <p class="note">Civilian staff by duty-station state. Agencies: OPM Federal Workforce Data, Dec 2024 to the latest snapshot,
+      for the 16 agencies whose state is published. Defence: BLS QCEW defence industries, because OPM redacts all
+      Defense Department locations. Homeland Security and Justice are mostly redacted and not shown. Percent change is
+      blank where the baseline is under 50 staff.</p>
+  </section>
+
+  <section class="card section">
+    <div class="title-row"><h2>Most federal-dependent counties</h2><span class="sub">Click a row to open it</span></div>
+    <table id="top"><thead><tr><th>County</th><th class="num">Federal share of jobs, 2024</th>
+      <th class="num">Federal jobs, 2024</th><th class="num">Federal job change*</th><th class="num">Private job change*</th></tr></thead>
+      <tbody></tbody></table>
+    <p class="note">* Average Oct 2025 – latest QCEW month vs late 2024, as % of the county's 2024 employment.</p>
+  </section>
+</main>
+<div class="tt" id="tt"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (v, d = 1) => v == null ? "–" : v.toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
+const signed = (v, d = 2, u = "") => v == null ? "–" : (v > 0 ? "+" : "") + fmt(v, d) + u;
+let C, S, B, META, AG, cur;
+
+const CHARTS = [
+  {key: "urate", title: "Unemployment rate", sub: "Change since late 2024, percentage points", unit: " pp"},
+  {key: "total", title: "Total employment", sub: "Change since late 2024, %", unit: "%"},
+  {key: "private", title: "Private-sector employment", sub: "Change since late 2024, %", unit: "%"},
+  {key: "fedpct", title: "Federal jobs (ex-USPS)", sub: "Change since late 2024, % of 2024 county employment", unit: " pp"},
+  {key: "zhvi", title: "Home values (Zillow ZHVI)", sub: "Change since late 2024, %", unit: "%"},
+];
+
+async function load() {
+  const [c, s, b, ag] = await Promise.all(["counties", "series", "bench", "agency_state"].map(n => fetch(`data/${n}.json`).then(r => r.json())));
+  C = c.counties; META = c.meta; S = s; B = b; AG = ag;
+  const dl = $("#county-list");
+  const names = Object.entries(C).map(([f, r]) => [f, `${r.n}, ${r.s}`]).sort((a, b) => a[1].localeCompare(b[1]));
+  dl.innerHTML = names.map(([f, n]) => `<option value="${n}"></option>`).join("");
+  window._byName = Object.fromEntries(names.map(([f, n]) => [n.toLowerCase(), f]));
+  const quick = [["11001", "Washington, DC"], ["24033", "Prince George's, MD"], ["51059", "Fairfax, VA"],
+                 ["18101", "Martin, IN"], ["53035", "Kitsap, WA"], ["13153", "Houston, GA"]];
+  $("#quick").innerHTML = quick.filter(([f]) => C[f]).map(([f, n]) => `<button data-f="${f}">${n}</button>`).join("");
+  $("#quick").onclick = e => { if (e.target.dataset.f) show(e.target.dataset.f); };
+  $("#search").addEventListener("change", e => { const f = _byName[e.target.value.toLowerCase()]; if (f) show(f); });
+  topTable();
+  show(location.hash.slice(1) in C ? location.hash.slice(1) : "11001");
+}
+
+function tile(k, v, d) { return `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d || ""}</div></div>`; }
+
+function show(f) {
+  cur = f; const r = C[f]; history.replaceState(null, "", "#" + f);
+  $("#search").value = `${r.n}, ${r.s}`;
+  $("#cname").textContent = `${r.n}, ${r.s}`;
+  $("#csub").textContent = r.metro ? r.metro : "Outside a metropolitan area";
+  const qn = ["", "lowest", "second-lowest", "middle", "second-highest", "highest"][r.q];
+  const u = S[f] && S[f].urate ? S[f].urate.filter(x => x != null) : [];
+  $("#tiles").innerHTML =
+    tile("Federal share of jobs, 2024", fmt(r.sh) + "%", `Higher than ${fmt(r.pct, 0)}% of counties · ${qn} fifth`) +
+    tile("Federal civilian jobs, 2024", fmt(r.fed, 0), `of ${fmt(r.emp, 0)} total jobs (ex-USPS)`) +
+    tile("Federal job change since late 2024", signed(r.dfed, 2, " pp"), "% of 2024 county employment, Oct 2025 →") +
+    tile("Private job change since late 2024", signed(r.dpriv, 2, " pp"), "% of 2024 county employment, Oct 2025 →") +
+    (META.has_urate && u.length ? tile("Unemployment rate change", signed(u[u.length - 1], 1, " pp"), `vs late 2024, as of ${lastDate("urate")}`) : "");
+  agencyTable(r.s);
+  $("#legend").innerHTML = `<span><i style="background:var(--series-1)"></i>${r.n}</span>` +
+    `<span><i style="background:var(--series-2)"></i>${r.s} average</span>` +
+    `<span><i style="background:var(--series-3)"></i>Counties in the same federal-dependence fifth</span>`;
+  const el = $("#charts"); el.innerHTML = "";
+  for (const ch of CHARTS) {
+    if (!META.series.includes(ch.key)) continue;
+    const div = document.createElement("div");
+    div.className = "card chart";
+    div.innerHTML = `<h3>${ch.title}</h3><div class="cs">${ch.sub}</div>`;
+    el.appendChild(div);
+    lineChart(div, [
+      {name: r.n, color: "var(--series-1)", data: S[f]?.[ch.key], w: 2.4},
+      {name: `${r.s} average`, color: "var(--series-2)", data: B.state[r.s]?.[ch.key], w: 1.6},
+      {name: "Same-fifth average", color: "var(--series-3)", data: B.quintile[String(r.q)]?.[ch.key], w: 1.6},
+    ], ch.unit);
+  }
+}
+
+function lastDate(key) {
+  const a = S[cur][key]; for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return META.dates[i]; return "";
+}
+
+function lineChart(host, series, unit) {
+  const W = 400, H = 210, m = {l: 34, r: 8, t: 8, b: 22};
+  const n = META.dates.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const vals = series.flatMap(s => (s.data || []).filter(v => v != null));
+  if (!vals.length) { host.insertAdjacentHTML("beforeend", `<div class="cs">No data for this county.</div>`); return; }
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = i => m.l + (i / (n - 1)) * iw, y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+  const ticks = niceTicks(lo, hi, 5);
+  const di = d => META.dates.indexOf(d);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="line chart">`;
+  const s0 = di("2025-10"), s1 = di("2025-11");
+  if (s0 >= 0) svg += `<rect x="${x(s0)}" y="${m.t}" width="${Math.max(x(s1 >= 0 ? s1 : s0) - x(s0), 6)}" height="${ih}" fill="var(--shade)"/>`;
+  for (const t of ticks) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? "var(--axis)" : "var(--grid)"}" stroke-width="${t === 0 ? 1 : 0.7}"/>` +
+    `<text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--text-secondary)">${fmt(t, Math.abs(t) < 1 && t !== 0 ? 1 : 0)}</text>`;
+  const j = di("2025-01");
+  if (j >= 0) svg += `<line x1="${x(j)}" x2="${x(j)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--axis)" stroke-dasharray="3 3"/>`;
+  META.dates.forEach((d, i) => { if (d.endsWith("-01")) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">${d.slice(0, 4)}</text>`; });
+  for (const s of [...series].reverse()) {
+    if (!s.data) continue;
+    let dpath = "", pen = false;
+    s.data.forEach((v, i) => { if (v == null) { pen = false; return; } dpath += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
+    svg += `<path d="${dpath}" fill="none" stroke="${s.color}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  svg += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="var(--text-secondary)" stroke-width="0.8" visibility="hidden"/>`;
+  svg += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></svg>`;
+  host.insertAdjacentHTML("beforeend", svg);
+  const el = host.querySelector("svg"), xh = el.querySelector(".xh"), tt = $("#tt");
+  el.querySelector(".hit").addEventListener("mousemove", ev => {
+    const pt = el.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(el.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(n - 1, Math.round((p.x - m.l) / iw * (n - 1))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    tt.innerHTML = `<b>${new Date(META.dates[i] + "-15").toLocaleDateString(undefined, {month: "short", year: "numeric"})}</b>` +
+      series.map(s => `<div class="row"><span><span class="sw" style="background:${s.color}"></span>${s.name}</span><span>${s.data && s.data[i] != null ? signed(s.data[i], 2, unit) : "–"}</span></div>`).join("");
+    tt.style.display = "block";
+    tt.style.left = Math.min(ev.clientX + 14, innerWidth - tt.offsetWidth - 8) + "px";
+    tt.style.top = (ev.clientY + 14) + "px";
+  });
+  el.querySelector(".hit").addEventListener("mouseleave", () => { tt.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+}
+
+function niceTicks(lo, hi, n) {
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(10));
+  return out;
+}
+
+const STATE_NAMES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",
+  DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",
+  IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",
+  MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",
+  NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",
+  OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",
+  UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+
+function agencyTable(st) {
+  const rows = (AG && AG.states[st]) || [];
+  $("#ag-title").textContent = `Federal agencies in ${STATE_NAMES[st] || st}`;
+  $("#ag-sub").textContent = `${AG.src.opm}; defence ${AG.src.qcew}`;
+  $("#ag tbody").innerHTML = rows.length ? rows.map(x => `<tr class="static"><td>${x.a}</td><td class="num">${fmt(x.b, 0)}</td>` +
+    `<td class="num">${fmt(x.l, 0)}</td><td class="num">${signed(x.l - x.b, 0)}</td>` +
+    `<td class="num">${x.p == null ? "–" : signed(x.p, 1, "%")}</td></tr>`).join("")
+    : `<tr><td colspan="5">No published agency data for this state.</td></tr>`;
+}
+
+function topTable() {
+  const rows = Object.entries(C).filter(([, r]) => r.emp >= 5000).sort((a, b) => b[1].sh - a[1].sh).slice(0, 25);
+  $("#top tbody").innerHTML = rows.map(([f, r]) => `<tr data-f="${f}"><td>${r.n}, ${r.s}</td><td class="num">${fmt(r.sh)}%</td>` +
+    `<td class="num">${fmt(r.fed, 0)}</td><td class="num">${signed(r.dfed, 2, " pp")}</td><td class="num">${signed(r.dpriv, 2, " pp")}</td></tr>`).join("");
+  $("#top tbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) { show(tr.dataset.f); scrollTo({top: 0, behavior: "smooth"}); } };
+}
+
+$("#theme").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+load();
+</script>
+</body>
+</html>

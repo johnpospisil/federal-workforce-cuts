@@ -1,0 +1,31 @@
+[project]
+name = "fcl"
+version = "0.1.0"
+description = "After the Cuts: local labour markets and the 2025 federal workforce reductions"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pandas>=2.2",
+  "pyarrow>=17",
+  "requests>=2.32",
+  "numpy>=1.26",
+  "statsmodels>=0.14",
+  "linearmodels>=6.0",
+  "pyfixest>=0.28",
+  "scipy>=1.13",
+  "geopandas>=1.0",
+  "matplotlib>=3.9",
+  "plotly>=5.24",
+  "openpyxl>=3.1",
+  "xlrd>=2.0",
+  "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fcl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
