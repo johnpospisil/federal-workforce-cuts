@@ -1,6 +1,6 @@
 # DATA.md — sources, access, coverage and caveats
 
-Access check run 2026-11-28. All sources are open. Raw files cache to `data/raw/<source>/` (gitignored); `make ingest` re-downloads.
+Access check run 2026-11-28; coverage confirmed at the final clean rebuild (P29). All sources are open. Raw files cache to `data/raw/<source>/` (gitignored); `make ingest` re-downloads.
 
 | Source | Access route | Grain | Coverage in this build | Release lag / notes |
 |---|---|---|---|---|
@@ -34,4 +34,4 @@ Access check run 2026-11-28. All sources are open. Raw files cache to `data/raw/
 - **QCEW disclosure suppression.** Suppressed cells (disclosure code N) are set to missing, never zero. Suppression is ~0% for total and federal ownership, ~7% for state/local, 0.5% for private, and 38% of county × industry cells for the contractor industries (5415–5417). The contractor-jobs outcome sums, per county, only industries never suppressed there since 2023 (1,942 counties), so series do not jump when cells flip in or out of disclosure. The contractor *share* treats suppressed cells as 0 (a lower bound in small counties).
 - **Seasonal adjustment.** QCEW and LAUS county series are NSA. Each county is adjusted with month effects estimated jointly with a linear trend on 2023–24 (`src/fcl/build/seasonal.py`). An earlier same-month-average approach created January steps in trending series and was replaced. QCEW reassigns employers between counties mostly in January (≈2% of counties move >10% in a month every year). With a two-year fitting window, such a break can leak into a county's January factor (e.g. Arlington VA: a −3.8% reassignment in Jan 2024 produces a +4% adjusted step in Jan 2025). Robustness: drop counties with reporting breaks; 2022–24 fitting window; STL (P27/P28).
 - **Exposure.** Main = 2024 federal civilian share of employment excluding USPS (Postal Service was largely outside the 2025 actions). 2023 share is a robustness check. Puerto Rico and the US Virgin Islands are excluded.
-- **Timeline.** `data/reference/workforce_actions.csv` — each event carries a source URL and a `verified` flag; rows marked `to_verify` still need a primary-source check.
+- **Timeline.** `data/reference/workforce_actions.csv` — 19 events, each with a source URL; all are verified against primary or strong secondary sources (a test enforces `verified=yes`).

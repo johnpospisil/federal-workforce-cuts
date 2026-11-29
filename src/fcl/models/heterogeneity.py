@@ -37,32 +37,12 @@ def _panel() -> pd.DataFrame:
 
 
 def did_by_type(p: pd.DataFrame, y: str, weights: str | None, trend: bool) -> list[dict]:
+    from fcl.models.event_study import pooled
     d = p.dropna(subset=[y]).copy()
     d = d[np.isfinite(d[y])]
-    early = (d.date >= EVENT) & (d.date < POST)
-    post = d.date >= POST
-    rhs = []
-    for g in GROUPS:
-        d[f"{g}_early"] = d[f"E_{g}"] * early
-        d[f"{g}_post"] = d[f"E_{g}"] * post
-        rhs += [f"{g}_early", f"{g}_post"]
-        if trend:
-            d[f"{g}_trend"] = d[f"E_{g}"] * d.rel / 12.0
-            rhs.append(f"{g}_trend")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        m = pf.feols(f"{y} ~ {' + '.join(rhs)} | fips + state_month", data=d, vcov={"CRV1": "state_fips"},
-                     weights=weights)
-    t = m.tidy()
+    res = pooled(d, y, {f"E_{g}": SCALE for g in GROUPS}, weights, trend, POST)
     wname = "weighted" if weights else "unweighted"
-    out = []
-    for g in GROUPS:
-        out.append({"outcome": y, "group": g, "weighting": wname, "trend": trend,
-                    "beta_post": SCALE * t.loc[f"{g}_post", "Estimate"],
-                    "se_post": SCALE * t.loc[f"{g}_post", "Std. Error"],
-                    "beta_early": SCALE * t.loc[f"{g}_early", "Estimate"],
-                    "se_early": SCALE * t.loc[f"{g}_early", "Std. Error"], "nobs": m._N})
-    return out
+    return [{"outcome": y, "group": g, "weighting": wname, "trend": trend, **res[f"E_{g}"]} for g in GROUPS]
 
 
 def event_by_type(p: pd.DataFrame, y: str, ref: int = -1) -> pd.DataFrame:

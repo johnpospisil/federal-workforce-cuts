@@ -77,7 +77,8 @@ their locations are redacted. The [county explorer](explorer/) lists every mappe
   between a typical county and a military-base county.
 - **Two views, side by side.** *Typical county*: every county counts equally. *Typical worker*: counties are
   weighted by 2024 employment, so large exposed counties (chiefly around Washington) count for more. Each view is
-  also estimated **trend-adjusted**, adding an exposure-specific linear trend fitted on 2023–24, because the
+  also estimated **trend-adjusted**, adding an exposure-specific linear trend identified from 2023–24 only (every
+  month from January 2025 gets its own coefficient, and the pooled effect averages them), because the
   employment-weighted series drift before 2025. A finding is treated as robust only if it holds in all four.
 - **Local multipliers**: county long differences (Oct 2025 onward vs late 2024). Private and total job changes are
   regressed on federal job changes, which are instrumented with the 2024 federal share or with a shift-share
@@ -91,8 +92,8 @@ their locations are redacted. The [county explorer](explorer/) lists every mappe
 
 **Jobs located in exposed counties fell: the most robust result.** Payroll employment, which counts jobs by
 where they are, fell more where federal jobs were concentrated. From October 2025, 10 pp more federal dependence
-means about **0.8–1.3% lower total employment**, significant in all four specifications (Table 1). The
-federal-jobs first stage is strong in every version: federal jobs equal to about 0.7–1.0% of the county's 2024
+means about **0.9–1.3% lower total employment**, significant in all four specifications (Table 1). The
+federal-jobs first stage is strong in every version: federal jobs equal to about 0.7–1.1% of the county's 2024
 employment were lost per 10 pp of dependence. Federal jobs do show a pre-trend (high-exposure counties gained federal
 jobs relative to others through 2023–24), which is why the trend-adjusted declines are larger.
 
@@ -105,12 +106,13 @@ still largest where federal jobs were most concentrated, and that is the scale t
 
 **Which kind of federal job matters?** Splitting exposure into defence, federal health care (mostly VA) and
 civilian agencies, all in one regression, shows that the consistent results come from **defence** exposure
-(Table 6). Defence counties lost about 0.7–1.3 pp of employment in federal jobs per 10 pp of defence dependence,
-total employment fell by about **0.8–1.4%**, and the labour force fell by about 0.3–0.7% in three of four
-specifications. Unemployment rose by about 0.1 pp in the trend-adjusted versions. Civilian-agency exposure shows large
-raw effects, but they vanish once pre-2025 trends are allowed for: civilian-agency jobs are concentrated around
-Washington and state capitals, which were already drifting relative to their states. The data can neither
-confirm nor rule out a civilian-agency effect. This happened even though civilian agencies were cut harder nationally
+(Table 6). Defence counties lost about 0.7–1.3 pp of employment in federal jobs per 10 pp of defence dependence, and
+total employment fell by about **0.8–1.5%** in all four specifications. The labour force fell by about 0.5–0.8% in
+the typical-county views, but not significantly in the typical-worker views. Unemployment rose by about 0.13 pp in the
+typical-county trend-adjusted version. Civilian-agency exposure shows large raw effects on total employment that
+are less stable. Trend-adjusted, the typical-county estimate disappears (−0.1%), while the typical-worker estimate
+remains (−1.3%, p = 0.03). Civilian-agency jobs are concentrated around Washington and state capitals, which were
+already drifting relative to their states, so the data neither confirm nor rule out a civilian-agency effect. This happened even though civilian agencies were cut harder nationally
 (−15% vs −10% for defence). Base towns, where defence civilians are a large share of a small labour market and
 earlier trends were flat, give the cleanest evidence.
 
@@ -118,22 +120,22 @@ earlier trends were flat, give the cleanest evidence.
 
 ![](../figures/fig9_event_by_type.png)
 
-**Unemployment: a small rise, at the edge of significance.** In the typical-county view without a trend
+**Unemployment: a small rise.** In the typical-county view without a trend
 adjustment, unemployment in more dependent counties moved in line with the rest of their state (+0.02 pp per
-10 pp). In the other three specifications it rose by about **0.06–0.09 pp per 10 pp** (p ≈ 0.03–0.07). For a
+10 pp). In the other three specifications it rose by about **0.09–0.11 pp per 10 pp** (p = 0.006–0.05). For a
 county with 10 pp more federal dependence that is a small increase. It is larger, and more consistently
 significant, in the typical-worker view, which is dominated by large exposed counties around Washington.
 
 **Labour force: not robust.** Without a trend adjustment, residents' labour force and resident employment fall by
 about 0.4–0.6% per 10 pp, which would suggest that displaced workers left the labour force rather than becoming
 unemployed. But much of that decline continues a pre-2025 trend. Once that trend is allowed for, the estimates
-shrink and lose significance (−0.18 and +0.02). This report therefore does **not** claim a labour-force effect.
+shrink and lose significance (−0.33 and 0.00). This report therefore does **not** claim a labour-force effect.
 County LAUS figures are model-based and partly built from the same payroll and claims data, which also argues for
 caution with county-level unemployment and labour-force results.
 
 **Private employment: no evidence of spillovers.** In the typical-county view the private-employment estimates
 are small and insignificant. The typical-worker view without a trend adjustment shows a private decline
-(−0.59 pp per 10 pp), but it is entirely a continuation of a pre-2025 trend: trend-adjusted, it is +0.19 and
+(−0.59 pp per 10 pp), but it is entirely a continuation of a pre-2025 trend: trend-adjusted, it is +0.18 and
 insignificant. The local-multiplier estimates in Table 2 put private job changes at roughly 0.0–0.3 jobs per
 federal job, none distinguishable from zero, and total employment moves about one-for-one with federal jobs
 (multiplier ≈ 1.0–1.3). So far the federal losses show up in local job counts without pulling private employment
@@ -210,7 +212,7 @@ when most terminations were issued.
 The county regressions are less clear-cut (Table 7):
 
 - **The federal effect stands on its own.** With terminations, contractor dependence and their DC interactions all
-  added, the total-employment effect of federal dependence is −0.8 to −1.0% per 10 pp, much as before. Contract
+  added, the total-employment effect of federal dependence is −0.9 to −1.0% per 10 pp, much as before. Contract
   cuts do not explain the federal-job result, and they do not visibly add to it in total employment or
   unemployment: neither terminations nor contractor share has a robust effect on either.
 - **Contractor jobs fell where contractors were concentrated.** Counties with 5 pp more of their employment in
@@ -245,7 +247,7 @@ claims stayed elevated into spring 2026, a timely sign of slow re-employment.
   dependence and their DC interactions together also leaves the federal effect unchanged (Table 7).
 - **Seasonal adjustment.** Re-estimating everything with STL fitted per county on 2022 onward, instead of month
   effects and a trend fitted on 2023–24, leaves the conclusions unchanged (Table 8). Total employment falls by
-  0.56–1.09% per 10 pp, still significant in all four specifications. The estimates are about 20% smaller
+  0.70–1.09% per 10 pp, still significant in all four specifications. The estimates are about 15–20% smaller
   because STL also uses post-2025 months to estimate seasonal factors and absorbs part of the October 2025 drop.
   Unemployment, labour force and private-job estimates are essentially identical.
 - **Reporting breaks.** Each January about 2% of counties show raw QCEW jumps above 10% as employers are
@@ -265,6 +267,8 @@ claims stayed elevated into spring 2026, a timely sign of slow re-employment.
 
 ## Data and code
 
+Every method choice, robustness result, correction and open question is collected in the
+[methods note for reviewers](https://github.com/johnpospisil/federal-workforce-cuts/blob/main/METHODS.md).
 All data are public. Explore any county in the [interactive county explorer](explorer/). Code, data dictionary
 and instructions to reproduce everything (`make all`) are in the
 [GitHub repository](https://github.com/johnpospisil/federal-workforce-cuts).

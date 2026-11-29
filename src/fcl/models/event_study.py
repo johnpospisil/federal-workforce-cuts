@@ -87,33 +87,69 @@ def run(p: pd.DataFrame, y: str, ref: int = -1, weights: str | None = None,
     return res
 
 
+def pooled(d: pd.DataFrame, y: str, exps: dict[str, float], weights: str | None = None, trend: bool = False,
+           post_start: str = "2025-10-01", extra_rhs: str = "") -> dict[str, dict]:
+    """Pooled effects of one or more exposures for Jan-Sep 2025 ("early") and post_start onward ("post").
+
+    exps maps exposure column -> scale. Without a trend: exposure x early and exposure x post dummies.
+    With trend=True: exposure x linear month trend, with every 2025+ month given its own exposure x month
+    coefficient, so the trend is identified only from 2023-24. Early/post effects are the averages of those
+    monthly coefficients (SEs from the clustered covariance). This avoids the trend soaking up effects that
+    grow after 2025.
+    """
+    d = d.copy()
+    early = (d.date >= EVENT) & (d.date < post_start)
+    post = d.date >= post_start
+    rhs, groups = [], {}
+    for j, (e, _) in enumerate(exps.items()):
+        if not trend:
+            d[f"x{j}_early"], d[f"x{j}_post"] = d[e] * early, d[e] * post
+            rhs += [f"x{j}_early", f"x{j}_post"]
+            groups[e] = {"early": [f"x{j}_early"], "post": [f"x{j}_post"]}
+        else:
+            d[f"x{j}_trend"] = d[e] * d.rel / 12.0
+            rhs.append(f"x{j}_trend")
+            groups[e] = {"early": [], "post": []}
+            for k in sorted(d.rel[d.date >= EVENT].unique()):
+                n = f"x{j}_k{k}"
+                d[n] = d[e] * (d.rel == k)
+                rhs.append(n)
+                dt = EVENT + pd.DateOffset(months=int(k))
+                groups[e]["early" if dt < pd.Timestamp(post_start) else "post"].append(n)
+    fml = f"{y} ~ {' + '.join(rhs)}{(' + ' + extra_rhs) if extra_rhs else ''} | fips + state_month"
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        m = pf.feols(fml, data=d, vcov={"CRV1": "state_fips"}, weights=weights)
+    names = list(m._coefnames)
+    b, V = np.asarray(m.coef()), np.asarray(m._vcov)
+    out = {}
+    for e, k in exps.items():
+        r = {"nobs": m._N, "n_counties": d.fips.nunique()}
+        for per in ("early", "post"):
+            cols = [c for c in groups[e][per] if c in names]
+            if not cols:
+                r[f"beta_{per}"] = r[f"se_{per}"] = np.nan
+                continue
+            w = np.zeros(len(names))
+            w[[names.index(c) for c in cols]] = 1 / len(cols)
+            r[f"beta_{per}"] = k * float(w @ b)
+            r[f"se_{per}"] = k * float(np.sqrt(w @ V @ w))
+        out[e] = r
+    return out
+
+
 def did(p: pd.DataFrame, y: str, weights: str | None = None, controls: list[str] | None = None,
         exp_col: str = "exp", post_start: str = "2025-10-01", trend: bool = False) -> dict:
-    """Pooled DiD: exposure x [Jan-Sep 2025] and exposure x [Oct 2025+], pre-2025 as reference.
-
-    trend=True adds exposure x linear month trend, identified from the pre-period, so the post
-    coefficients measure departures from each county's pre-existing exposure-related trend.
-    """
+    """Pooled DiD for the main exposure (see pooled); controls enter as control x early/post shifts."""
     d = p.dropna(subset=[y, exp_col]).copy()
     d = d[np.isfinite(d[y])]
-    d["x_early"] = d[exp_col] * ((d.date >= EVENT) & (d.date < post_start))
-    d["x_post"] = d[exp_col] * (d.date >= post_start)
-    rhs = "x_early + x_post"
-    if trend:
-        d["x_trend"] = d[exp_col] * d.rel / 12.0
-        rhs += " + x_trend"
+    extra = []
     for c in controls or []:
         d[f"{c}_early"] = d[c].fillna(0) * ((d.date >= EVENT) & (d.date < post_start))
         d[f"{c}_post"] = d[c].fillna(0) * (d.date >= post_start)
-        rhs += f" + {c}_early + {c}_post"
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        m = pf.feols(f"{y} ~ {rhs} | fips + state_month", data=d, vcov={"CRV1": "state_fips"}, weights=weights)
-    t = m.tidy()
-    return {"outcome": y, "beta_early": SCALE * t.loc["x_early", "Estimate"],
-            "se_early": SCALE * t.loc["x_early", "Std. Error"],
-            "beta_post": SCALE * t.loc["x_post", "Estimate"], "se_post": SCALE * t.loc["x_post", "Std. Error"],
-            "nobs": m._N, "n_counties": d.fips.nunique()}
+        extra += [f"{c}_early", f"{c}_post"]
+    r = pooled(d, y, {exp_col: SCALE}, weights, trend, post_start, " + ".join(extra))[exp_col]
+    return {"outcome": y, **r}
 
 
 def raw_means(p: pd.DataFrame, y: str) -> pd.DataFrame:

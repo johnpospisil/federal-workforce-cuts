@@ -69,34 +69,12 @@ def panel() -> pd.DataFrame:
 
 
 def did_multi(p: pd.DataFrame, y: str, treats: list[str], weights: str | None, trend: bool) -> list[dict]:
+    from fcl.models.event_study import pooled
     d = p.dropna(subset=[y]).copy()
     d = d[np.isfinite(d[y])]
-    early = ((d.date >= EVENT) & (d.date < POST)).astype(float)
-    post = (d.date >= POST).astype(float)
-    rhs = []
-    for t in treats:
-        d[f"{t}_early"] = d[f"X_{t}"] * early
-        d[f"{t}_post"] = d[f"X_{t}"] * post
-        rhs += [f"{t}_early", f"{t}_post"]
-        if trend:
-            d[f"{t}_trend"] = d[f"X_{t}"] * d.rel / 12.0
-            rhs.append(f"{t}_trend")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        m = pf.feols(f"{y} ~ {' + '.join(rhs)} | fips + state_month", data=d, vcov={"CRV1": "state_fips"},
-                     weights=weights)
-    tb = m.tidy()
-    out = []
-    for t in treats:
-        k = SCALES[t]
-        row = {"outcome": y, "treatment": t, "weighting": "weighted" if weights else "unweighted", "trend": trend,
-               "nobs": m._N, "n_counties": d.fips.nunique()}
-        for per in ("early", "post"):
-            n = f"{t}_{per}"
-            row[f"beta_{per}"] = k * tb.loc[n, "Estimate"] if n in tb.index else np.nan
-            row[f"se_{per}"] = k * tb.loc[n, "Std. Error"] if n in tb.index else np.nan
-        out.append(row)
-    return out
+    res = pooled(d, y, {f"X_{t}": SCALES[t] for t in treats}, weights, trend, POST)
+    wname = "weighted" if weights else "unweighted"
+    return [{"outcome": y, "treatment": t, "weighting": wname, "trend": trend, **res[f"X_{t}"]} for t in treats]
 
 
 def event_multi(p: pd.DataFrame, y: str, treats: list[str], ref: int = -1) -> pd.DataFrame:

@@ -2,16 +2,16 @@
 
 | Outcome | Typical county | Typical county, trend-adjusted | Typical worker | Typical worker, trend-adjusted |
 |---|---|---|---|---|
-| Unemployment rate (pp) | +0.02 (0.02) | +0.06** (0.03) | +0.09** (0.04) | +0.09** (0.05) |
-| Labour force (%) | -0.37** (0.15) | -0.18 (0.19) | -0.56** (0.28) | +0.02 (0.23) |
-| Resident employment, LAUS (%) | -0.39** (0.16) | -0.25 (0.20) | -0.65** (0.28) | -0.08 (0.24) |
-| Federal jobs ex-USPS (pp of 2024 employment) | -0.69*** (0.13) | -0.89*** (0.18) | -0.76*** (0.08) | -1.04*** (0.10) |
-| Private jobs (pp of 2024 employment) | -0.25 (0.39) | +0.02 (0.28) | -0.59** (0.25) | +0.19 (0.18) |
-| Federal employment ex-USPS (%) | +4.15*** (1.60) | +4.63** (1.93) | +7.56*** (2.78) | +7.53*** (2.83) |
-| Private employment (%) | -0.10 (0.68) | +0.15 (0.50) | -0.53* (0.31) | +0.22 (0.25) |
-| Total employment (%) | -0.93*** (0.33) | -0.79*** (0.27) | -1.34*** (0.29) | -0.81*** (0.19) |
-| Home values (%) | +0.01 (0.31) | -0.19 (0.34) | -0.03 (0.39) | +0.40 (0.44) |
-| Active listings (%) | +0.66 (1.32) | +1.16 (3.49) | -1.55 (1.90) | -1.05 (4.19) |
+| Unemployment rate (pp) | +0.02 (0.02) | +0.09*** (0.03) | +0.09** (0.04) | +0.11** (0.06) |
+| Labour force (%) | -0.37** (0.15) | -0.33 (0.23) | -0.56** (0.28) | -0.00 (0.27) |
+| Resident employment, LAUS (%) | -0.39** (0.16) | -0.42* (0.24) | -0.65** (0.28) | -0.12 (0.28) |
+| Federal jobs ex-USPS (pp of 2024 employment) | -0.69*** (0.13) | -0.98*** (0.19) | -0.76*** (0.08) | -1.13*** (0.11) |
+| Private jobs (pp of 2024 employment) | -0.25 (0.39) | +0.01 (0.30) | -0.59** (0.25) | +0.18 (0.20) |
+| Federal employment ex-USPS (%) | +4.15*** (1.60) | +4.54** (1.99) | +7.56*** (2.78) | +8.85*** (3.19) |
+| Private employment (%) | -0.10 (0.68) | +0.16 (0.54) | -0.53* (0.31) | +0.19 (0.28) |
+| Total employment (%) | -0.93*** (0.33) | -0.88*** (0.29) | -1.34*** (0.29) | -0.91*** (0.20) |
+| Home values (%) | +0.01 (0.31) | -0.33 (0.43) | -0.03 (0.39) | +0.46 (0.54) |
+| Active listings (%) | +0.66 (1.32) | +2.19 (3.78) | -1.55 (1.90) | -1.12 (4.51) |
 
 *Typical county*: each county weighted equally. *Typical worker*: weighted by 2024 employment. *Trend-adjusted*: adds exposure × linear month trend estimated from the pre-period, so estimates measure departures from pre-existing trends. County and state × month fixed effects; standard errors clustered by state. \* p<0.10, \*\* p<0.05, \*\*\* p<0.01. Jan–Sep 2025 coefficients are estimated separately (in `did_main.parquet`).
 
@@ -107,16 +107,16 @@ Pre-fit = root mean squared DC-minus-synthetic gap over the fitting window. Fede
 
 | Outcome | Method | Typical county | Typical county, trend-adj. | Typical worker | Typical worker, trend-adj. |
 |---|---|---|---|---|---|
-| Unemployment rate (pp) | Month effects + trend, 2023-24 | +0.02 (0.02) | +0.06** (0.03) | +0.09** (0.04) | +0.09** (0.05) |
-| Unemployment rate (pp) | STL, 2022 onward | +0.02 (0.02) | +0.09*** (0.02) | +0.09** (0.04) | +0.09* (0.05) |
-| Labour force (%) | Month effects + trend, 2023-24 | -0.37** (0.15) | -0.18 (0.19) | -0.56** (0.28) | +0.02 (0.23) |
-| Labour force (%) | STL, 2022 onward | -0.33** (0.15) | -0.20 (0.18) | -0.57** (0.28) | -0.14 (0.20) |
-| Federal jobs ex-USPS (pp of 2024 employment) | Month effects + trend, 2023-24 | -0.69*** (0.13) | -0.89*** (0.18) | -0.76*** (0.08) | -1.04*** (0.10) |
-| Federal jobs ex-USPS (pp of 2024 employment) | STL, 2022 onward | -0.55*** (0.12) | -0.74*** (0.17) | -0.51*** (0.08) | -0.73*** (0.10) |
-| Private jobs (pp of 2024 employment) | Month effects + trend, 2023-24 | -0.25 (0.39) | +0.02 (0.28) | -0.59** (0.25) | +0.19 (0.18) |
-| Private jobs (pp of 2024 employment) | STL, 2022 onward | -0.25 (0.40) | -0.01 (0.25) | -0.60** (0.26) | -0.02 (0.18) |
-| Total employment (%) | Month effects + trend, 2023-24 | -0.93*** (0.33) | -0.79*** (0.27) | -1.34*** (0.29) | -0.81*** (0.19) |
-| Total employment (%) | STL, 2022 onward | -0.74** (0.35) | -0.56** (0.24) | -1.09*** (0.30) | -0.68*** (0.20) |
+| Unemployment rate (pp) | Month effects + trend, 2023-24 | +0.02 (0.02) | +0.09*** (0.03) | +0.09** (0.04) | +0.11** (0.06) |
+| Unemployment rate (pp) | STL, 2022 onward | +0.02 (0.02) | +0.11*** (0.03) | +0.09** (0.04) | +0.11* (0.06) |
+| Labour force (%) | Month effects + trend, 2023-24 | -0.37** (0.15) | -0.33 (0.23) | -0.56** (0.28) | -0.00 (0.27) |
+| Labour force (%) | STL, 2022 onward | -0.33** (0.15) | -0.25 (0.22) | -0.57** (0.28) | -0.19 (0.25) |
+| Federal jobs ex-USPS (pp of 2024 employment) | Month effects + trend, 2023-24 | -0.69*** (0.13) | -0.98*** (0.19) | -0.76*** (0.08) | -1.13*** (0.11) |
+| Federal jobs ex-USPS (pp of 2024 employment) | STL, 2022 onward | -0.55*** (0.12) | -0.87*** (0.18) | -0.51*** (0.08) | -0.89*** (0.11) |
+| Private jobs (pp of 2024 employment) | Month effects + trend, 2023-24 | -0.25 (0.39) | +0.01 (0.30) | -0.59** (0.25) | +0.18 (0.20) |
+| Private jobs (pp of 2024 employment) | STL, 2022 onward | -0.25 (0.40) | -0.03 (0.26) | -0.60** (0.26) | -0.03 (0.19) |
+| Total employment (%) | Month effects + trend, 2023-24 | -0.93*** (0.33) | -0.88*** (0.29) | -1.34*** (0.29) | -0.91*** (0.20) |
+| Total employment (%) | STL, 2022 onward | -0.74** (0.35) | -0.70*** (0.25) | -1.09*** (0.30) | -0.84*** (0.21) |
 
 STL (robust, period 12) is fitted per county on the whole series, including post-2025 months.
 
@@ -125,21 +125,21 @@ STL (robust, period 12) is fitted per county on the whole series, including post
 
 | Outcome | Agency type (national change) | Typical county | Typical county, trend-adj. | Typical worker | Typical worker, trend-adj. |
 |---|---|---|---|---|---|
-| Federal jobs ex-USPS (pp of 2024 employment) | Defence (-10%) | -0.94*** (0.07) | -1.25*** (0.24) | -0.73*** (0.08) | -1.00*** (0.13) |
-| Federal jobs ex-USPS (pp of 2024 employment) | Health (mostly VA) (-7%) | -0.36 (0.23) | -0.81** (0.33) | -0.47*** (0.16) | -0.99*** (0.15) |
-| Federal jobs ex-USPS (pp of 2024 employment) | Civilian agencies (-15%) | -0.46* (0.27) | -0.40* (0.21) | -1.08*** (0.27) | -1.20*** (0.21) |
-| Total employment (%) | Defence (-10%) | -0.80** (0.36) | -1.39*** (0.25) | -0.82*** (0.26) | -1.09*** (0.20) |
-| Total employment (%) | Health (mostly VA) (-7%) | +0.25 (0.52) | -0.67 (0.51) | -1.74* (1.03) | +1.10 (0.99) |
-| Total employment (%) | Civilian agencies (-15%) | -1.57*** (0.51) | +0.02 (0.68) | -2.94*** (0.64) | -1.06* (0.56) |
-| Private jobs (pp of 2024 employment) | Defence (-10%) | +0.25 (0.30) | -0.10 (0.27) | -0.04 (0.23) | -0.07 (0.17) |
-| Private jobs (pp of 2024 employment) | Health (mostly VA) (-7%) | +0.37 (0.48) | -0.03 (0.44) | -1.82* (0.94) | +1.93** (0.96) |
-| Private jobs (pp of 2024 employment) | Civilian agencies (-15%) | -1.18** (0.60) | +0.24 (0.66) | -1.75*** (0.57) | -0.02 (0.56) |
-| Unemployment rate (pp) | Defence (-10%) | +0.03* (0.02) | +0.11*** (0.04) | +0.04 (0.04) | +0.10* (0.06) |
-| Unemployment rate (pp) | Health (mostly VA) (-7%) | +0.08 (0.05) | +0.01 (0.09) | +0.14 (0.10) | -0.05 (0.18) |
-| Unemployment rate (pp) | Civilian agencies (-15%) | -0.03 (0.06) | +0.02 (0.06) | +0.21** (0.10) | +0.15 (0.14) |
-| Labour force (%) | Defence (-10%) | -0.48** (0.22) | -0.66*** (0.17) | -0.31 (0.24) | -0.32** (0.16) |
-| Labour force (%) | Health (mostly VA) (-7%) | +0.32 (0.39) | +0.46 (0.51) | -0.70 (0.80) | +1.75* (0.96) |
-| Labour force (%) | Civilian agencies (-15%) | -0.48 (0.34) | +0.28 (0.57) | -1.33* (0.78) | +0.05 (0.71) |
+| Federal jobs ex-USPS (pp of 2024 employment) | Defence (-10%) | -0.94*** (0.07) | -1.34*** (0.26) | -0.73*** (0.08) | -1.08*** (0.15) |
+| Federal jobs ex-USPS (pp of 2024 employment) | Health (mostly VA) (-7%) | -0.36 (0.23) | -0.91*** (0.34) | -0.47*** (0.16) | -1.09*** (0.15) |
+| Federal jobs ex-USPS (pp of 2024 employment) | Civilian agencies (-15%) | -0.46* (0.27) | -0.49** (0.24) | -1.08*** (0.27) | -1.34*** (0.24) |
+| Total employment (%) | Defence (-10%) | -0.80** (0.36) | -1.49*** (0.27) | -0.82*** (0.26) | -1.18*** (0.21) |
+| Total employment (%) | Health (mostly VA) (-7%) | +0.25 (0.52) | -0.64 (0.49) | -1.74* (1.03) | +1.13 (1.06) |
+| Total employment (%) | Civilian agencies (-15%) | -1.57*** (0.51) | -0.09 (0.74) | -2.94*** (0.64) | -1.29** (0.58) |
+| Private jobs (pp of 2024 employment) | Defence (-10%) | +0.25 (0.30) | -0.09 (0.29) | -0.04 (0.23) | -0.08 (0.19) |
+| Private jobs (pp of 2024 employment) | Health (mostly VA) (-7%) | +0.37 (0.48) | -0.16 (0.47) | -1.82* (0.94) | +2.02* (1.04) |
+| Private jobs (pp of 2024 employment) | Civilian agencies (-15%) | -1.18** (0.60) | +0.27 (0.71) | -1.75*** (0.57) | -0.13 (0.59) |
+| Unemployment rate (pp) | Defence (-10%) | +0.03* (0.02) | +0.13*** (0.04) | +0.04 (0.04) | +0.14* (0.07) |
+| Unemployment rate (pp) | Health (mostly VA) (-7%) | +0.08 (0.05) | -0.07 (0.12) | +0.14 (0.10) | -0.10 (0.21) |
+| Unemployment rate (pp) | Civilian agencies (-15%) | -0.03 (0.06) | +0.08 (0.07) | +0.21** (0.10) | +0.13 (0.15) |
+| Labour force (%) | Defence (-10%) | -0.48** (0.22) | -0.82*** (0.19) | -0.31 (0.24) | -0.35* (0.20) |
+| Labour force (%) | Health (mostly VA) (-7%) | +0.32 (0.39) | +0.43 (0.53) | -0.70 (0.80) | +1.87* (1.11) |
+| Labour force (%) | Civilian agencies (-15%) | -0.48 (0.34) | +0.10 (0.66) | -1.33* (0.78) | -0.05 (0.82) |
 
 All three exposures enter one regression. Defence = NAICS 928, 336, 455, 445, 713, 624, 611, 5413; health = 622, 621; civilian = remainder of federal ex-USPS. National change = 2024Q4 to 2026Q1 (QCEW).
 
@@ -148,38 +148,38 @@ All three exposures enter one regression. Defence = NAICS 928, 336, 455, 445, 71
 
 | Outcome | Treatment | Typical county | Typical county, trend-adj. | Typical worker | Typical worker, trend-adj. |
 |---|---|---|---|---|---|
-| Contractor-industry jobs (pp of 2024 emp.) | Federal share, alone (per 10 pp) | -0.02 (0.11) | +0.03 (0.07) | -0.15*** (0.06) | -0.05 (0.07) |
-| Contractor-industry jobs (pp of 2024 emp.) | Federal share, with contract measures (per 10 pp) | +0.05 (0.10) | +0.09 (0.07) | +0.00 (0.05) | +0.10 (0.10) |
-| Contractor-industry jobs (pp of 2024 emp.) | 2025 terminations (per $100/worker) | -0.02 (0.03) | -0.06** (0.03) | -0.05*** (0.02) | -0.17* (0.09) |
-| Contractor-industry jobs (pp of 2024 emp.) | Terminations above 2024 (per $100/worker) | -0.02 (0.03) | -0.02 (0.03) | -0.01 (0.05) | -0.02 (0.06) |
-| Contractor-industry jobs (pp of 2024 emp.) | Net obligation change (per $1k/worker) | +0.00 (0.00) | -0.00 (0.01) | +0.01 (0.01) | +0.00 (0.00) |
-| Contractor-industry jobs (pp of 2024 emp.) | Contractor-industry share (per 5 pp) | -0.23*** (0.04) | -0.16*** (0.04) | -0.30*** (0.08) | -0.11 (0.08) |
-| Contractor-industry jobs (pp of 2024 emp.) | Terminations x DC metro | -0.02 (0.24) | +0.24** (0.11) | +0.06 (0.30) | +0.02 (0.11) |
-| Contractor-industry jobs (pp of 2024 emp.) | Contractor share x DC metro | -0.20* (0.10) | -0.27*** (0.08) | -0.22 (0.14) | -0.04 (0.10) |
-| Private jobs (pp of 2024 employment) | Federal share, alone (per 10 pp) | -0.25 (0.39) | +0.02 (0.28) | -0.59** (0.25) | +0.19 (0.18) |
-| Private jobs (pp of 2024 employment) | Federal share, with contract measures (per 10 pp) | -0.39 (0.35) | -0.15 (0.31) | -0.36 (0.25) | +0.16 (0.16) |
-| Private jobs (pp of 2024 employment) | 2025 terminations (per $100/worker) | +0.24 (0.29) | +0.58 (0.42) | -0.22 (0.15) | +0.01 (0.17) |
-| Private jobs (pp of 2024 employment) | Terminations above 2024 (per $100/worker) | +0.16 (0.28) | +0.61 (0.50) | +0.06 (0.20) | -0.02 (0.17) |
+| Contractor-industry jobs (pp of 2024 emp.) | Federal share, alone (per 10 pp) | -0.02 (0.11) | +0.03 (0.07) | -0.15*** (0.06) | -0.07 (0.08) |
+| Contractor-industry jobs (pp of 2024 emp.) | Federal share, with contract measures (per 10 pp) | +0.05 (0.10) | +0.10 (0.07) | +0.00 (0.05) | +0.10 (0.11) |
+| Contractor-industry jobs (pp of 2024 emp.) | 2025 terminations (per $100/worker) | -0.02 (0.03) | -0.06** (0.03) | -0.05*** (0.02) | -0.19* (0.10) |
+| Contractor-industry jobs (pp of 2024 emp.) | Terminations above 2024 (per $100/worker) | -0.02 (0.03) | -0.02 (0.04) | -0.01 (0.05) | -0.02 (0.06) |
+| Contractor-industry jobs (pp of 2024 emp.) | Net obligation change (per $1k/worker) | +0.00 (0.00) | -0.00 (0.01) | +0.01 (0.01) | +0.01 (0.00) |
+| Contractor-industry jobs (pp of 2024 emp.) | Contractor-industry share (per 5 pp) | -0.23*** (0.04) | -0.17*** (0.04) | -0.30*** (0.08) | -0.12 (0.08) |
+| Contractor-industry jobs (pp of 2024 emp.) | Terminations x DC metro | -0.02 (0.24) | +0.29** (0.12) | +0.06 (0.30) | +0.05 (0.13) |
+| Contractor-industry jobs (pp of 2024 emp.) | Contractor share x DC metro | -0.20* (0.10) | -0.35*** (0.08) | -0.22 (0.14) | -0.09 (0.11) |
+| Private jobs (pp of 2024 employment) | Federal share, alone (per 10 pp) | -0.25 (0.39) | +0.01 (0.30) | -0.59** (0.25) | +0.18 (0.20) |
+| Private jobs (pp of 2024 employment) | Federal share, with contract measures (per 10 pp) | -0.39 (0.35) | -0.15 (0.33) | -0.36 (0.25) | +0.14 (0.18) |
+| Private jobs (pp of 2024 employment) | 2025 terminations (per $100/worker) | +0.24 (0.29) | +0.60 (0.44) | -0.22 (0.15) | +0.02 (0.18) |
+| Private jobs (pp of 2024 employment) | Terminations above 2024 (per $100/worker) | +0.16 (0.28) | +0.63 (0.54) | +0.06 (0.20) | -0.03 (0.18) |
 | Private jobs (pp of 2024 employment) | Net obligation change (per $1k/worker) | -0.01 (0.03) | -0.05 (0.04) | -0.03 (0.03) | -0.00 (0.02) |
-| Private jobs (pp of 2024 employment) | Contractor-industry share (per 5 pp) | +0.55 (0.35) | +0.39 (0.49) | -0.37 (0.24) | +0.67* (0.37) |
-| Private jobs (pp of 2024 employment) | Terminations x DC metro | -1.49*** (0.28) | -3.01*** (1.05) | +0.77 (1.03) | -0.95** (0.43) |
-| Private jobs (pp of 2024 employment) | Contractor share x DC metro | +1.25*** (0.41) | +1.90** (0.87) | -0.43 (0.58) | -0.25 (0.39) |
-| Total employment (%) | Federal share, alone (per 10 pp) | -0.93*** (0.33) | -0.79*** (0.27) | -1.34*** (0.29) | -0.81*** (0.19) |
-| Total employment (%) | Federal share, with contract measures (per 10 pp) | -1.03*** (0.28) | -0.89*** (0.28) | -1.02*** (0.27) | -0.82*** (0.19) |
-| Total employment (%) | 2025 terminations (per $100/worker) | -0.15 (0.53) | +0.10 (0.57) | -0.30 (0.19) | -0.05 (0.19) |
-| Total employment (%) | Terminations above 2024 (per $100/worker) | -0.22 (0.47) | +0.09 (0.60) | +0.03 (0.21) | -0.10 (0.19) |
-| Total employment (%) | Net obligation change (per $1k/worker) | -0.01 (0.03) | -0.06 (0.04) | -0.04 (0.04) | +0.01 (0.02) |
-| Total employment (%) | Contractor-industry share (per 5 pp) | +0.94** (0.40) | +0.64 (0.43) | -0.38 (0.26) | +0.76** (0.36) |
-| Total employment (%) | Terminations x DC metro | -0.90* (0.53) | -2.20** (0.99) | +1.17 (1.19) | -0.62** (0.25) |
-| Total employment (%) | Contractor share x DC metro | +0.40 (0.43) | +1.14 (0.76) | -0.93 (0.63) | -0.51 (0.36) |
-| Unemployment rate (pp) | Federal share, alone (per 10 pp) | +0.02 (0.02) | +0.06** (0.03) | +0.09** (0.04) | +0.09** (0.05) |
-| Unemployment rate (pp) | Federal share, with contract measures (per 10 pp) | +0.00 (0.02) | +0.06** (0.03) | +0.08** (0.03) | +0.07 (0.04) |
-| Unemployment rate (pp) | 2025 terminations (per $100/worker) | +0.00 (0.01) | -0.00 (0.03) | -0.02 (0.03) | +0.02 (0.04) |
-| Unemployment rate (pp) | Terminations above 2024 (per $100/worker) | -0.01 (0.01) | +0.00 (0.03) | -0.04 (0.04) | -0.01 (0.04) |
+| Private jobs (pp of 2024 employment) | Contractor-industry share (per 5 pp) | +0.55 (0.35) | +0.36 (0.50) | -0.37 (0.24) | +0.73* (0.39) |
+| Private jobs (pp of 2024 employment) | Terminations x DC metro | -1.49*** (0.28) | -3.14*** (1.09) | +0.77 (1.03) | -0.98** (0.45) |
+| Private jobs (pp of 2024 employment) | Contractor share x DC metro | +1.25*** (0.41) | +1.96** (0.90) | -0.43 (0.58) | -0.35 (0.42) |
+| Total employment (%) | Federal share, alone (per 10 pp) | -0.93*** (0.33) | -0.88*** (0.29) | -1.34*** (0.29) | -0.91*** (0.20) |
+| Total employment (%) | Federal share, with contract measures (per 10 pp) | -1.03*** (0.28) | -0.98*** (0.30) | -1.02*** (0.27) | -0.92*** (0.21) |
+| Total employment (%) | 2025 terminations (per $100/worker) | -0.15 (0.53) | +0.13 (0.59) | -0.30 (0.19) | -0.05 (0.20) |
+| Total employment (%) | Terminations above 2024 (per $100/worker) | -0.22 (0.47) | +0.12 (0.64) | +0.03 (0.21) | -0.11 (0.20) |
+| Total employment (%) | Net obligation change (per $1k/worker) | -0.01 (0.03) | -0.05 (0.04) | -0.04 (0.04) | +0.01 (0.02) |
+| Total employment (%) | Contractor-industry share (per 5 pp) | +0.94** (0.40) | +0.65 (0.45) | -0.38 (0.26) | +0.82** (0.38) |
+| Total employment (%) | Terminations x DC metro | -0.90* (0.53) | -2.29** (0.98) | +1.17 (1.19) | -0.63** (0.25) |
+| Total employment (%) | Contractor share x DC metro | +0.40 (0.43) | +1.12 (0.77) | -0.93 (0.63) | -0.64 (0.39) |
+| Unemployment rate (pp) | Federal share, alone (per 10 pp) | +0.02 (0.02) | +0.09*** (0.03) | +0.09** (0.04) | +0.11** (0.06) |
+| Unemployment rate (pp) | Federal share, with contract measures (per 10 pp) | +0.00 (0.02) | +0.08** (0.03) | +0.08** (0.03) | +0.09 (0.05) |
+| Unemployment rate (pp) | 2025 terminations (per $100/worker) | +0.00 (0.01) | -0.00 (0.03) | -0.02 (0.03) | +0.03 (0.04) |
+| Unemployment rate (pp) | Terminations above 2024 (per $100/worker) | -0.01 (0.01) | +0.00 (0.03) | -0.04 (0.04) | -0.01 (0.05) |
 | Unemployment rate (pp) | Net obligation change (per $1k/worker) | +0.00 (0.00) | -0.00 (0.00) | +0.00 (0.00) | +0.00 (0.00) |
-| Unemployment rate (pp) | Contractor-industry share (per 5 pp) | +0.08** (0.03) | +0.03 (0.05) | +0.03 (0.03) | -0.02 (0.05) |
-| Unemployment rate (pp) | Terminations x DC metro | +0.01 (0.02) | -0.00 (0.04) | +0.03 (0.06) | +0.03 (0.05) |
-| Unemployment rate (pp) | Contractor share x DC metro | -0.00 (0.04) | +0.09* (0.05) | +0.01 (0.05) | +0.06 (0.05) |
+| Unemployment rate (pp) | Contractor-industry share (per 5 pp) | +0.08** (0.03) | +0.03 (0.05) | +0.03 (0.03) | -0.04 (0.06) |
+| Unemployment rate (pp) | Terminations x DC metro | +0.01 (0.02) | +0.01 (0.04) | +0.03 (0.06) | +0.01 (0.05) |
+| Unemployment rate (pp) | Contractor share x DC metro | -0.00 (0.04) | +0.07 (0.06) | +0.01 (0.05) | +0.08 (0.06) |
 
 Terminations: FPDS E/F/N/X de-obligations of $250k or more; 950 actions ($2.7bn) in 2024 and 1,619 ($4.5bn) in 2025, 26% of 2025 dollars in the DC metro. Every row except 'alone' comes from a regression that also includes the federal share. Contractor-industry jobs: private NAICS 5415/5416/5417, counties with undisclosed cells excluded.
 
